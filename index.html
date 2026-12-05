@@ -1,81 +1,619 @@
 <!DOCTYPE html>
 <html lang="ru" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GeoFlag — Интерактивная игра и справочник флагов</title>
-    <!-- Подключаем Tailwind CSS для современной стилизации -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Подключаем шрифт Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Плавные анимации появления карточек и кнопок */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in {
-            animation: fadeIn 0.3s ease-out forwards;
-        }
-        /* Эффект легкого покачивания при ошибке */
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-6px); }
-            75% { transform: translateX(6px); }
-        }
-        .animate-shake {
-            animation: shake 0.3s ease-in-out;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GeoFlag — Интерактивная игра и справочник флагов</title>
+<!-- Подключаем Tailwind CSS для современной стилизации -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Подключаем шрифт Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+fontFamily: {
+sans: ['Inter', 'sans-serif'],
+}
+}
+}
+}
+</script>
+<style>
+/* Плавные анимации появления карточек и кнопок */
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(8px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+animation: fadeIn 0.3s ease-out forwards;
+}
+/* Эффект легкого покачивания при ошибке */
+@keyframes shake {
+0%, 100% { transform: translateX(0); }
+25% { transform: translateX(-6px); }
+75% { transform: translateX(6px); }
+}
+.animate-shake {
+animation: shake 0.3s ease-in-out;
+}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300 selection:bg-indigo-500 selection:text-white">
 
-    <!-- Верхняя навигационная панель -->
-    <header class="sticky top-0 z-30 backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800">
-        <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-            <!-- Логотип и название проекта -->
-            <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-md shadow-indigo-500/20">
-                    🌍
-                </div>
-                <div>
-                    <h1 class="font-bold text-base sm:text-lg leading-tight">GeoFlag <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 ml-1">v1.0</span></h1>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Проект по информатике</p>
-                </div>
-            </div>
+<!-- Верхняя навигационная панель -->
+<header class="sticky top-0 z-30 backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800">
+<div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+<!-- Логотип и название проекта -->
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-md shadow-indigo-500/20">
+🌍
+</div>
+<div>
+<h1 class="font-bold text-base sm:text-lg leading-tight">GeoFlag <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 ml-1">v1.0</span></h1>
+<p class="text-xs text-slate-500 dark:text-slate-400">Проект по информатике</p>
+</div>
+</div>
 
-            <!-- Переключатель режимов (Игра / Справочник) и смена темы -->
-            <div class="flex items-center gap-2">
-                <nav class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
-                    <button id="tab-game" onclick="switchTab('game')" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm">
-                        🎮 Игра
-                    </button>
-                    <button id="tab-encyclopedia" onclick="switchTab('encyclopedia')" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
-                        📚 Справочник
-                    </button>
-                </nav>
+<!-- Переключатель режимов (Игра / Справочник) и смена темы -->
+<div class="flex items-center gap-2">
+<nav class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
+<button id="tab-game" onclick="switchTab('game')" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm">
+🎮 Игра
+</button>
+<button id="tab-encyclopedia" onclick="switchTab('encyclopedia')" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+📚 Справочник
+</button>
+</nav>
 
-                <!-- Кнопка переключения светлой/темной темы -->
-                <button onclick="toggleTheme()" aria-label="Сменить тему" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
-                    <span id="theme-icon" class="text-base leading-none">☀️</span>
-                </button>
-            </div>
-        </div>
-    </header>
+<!-- Кнопка переключения светлой/темной темы -->
+<button onclick="toggleTheme()" aria-label="Сменить тему" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span id="theme-icon" class="text-base leading-none">☀️</span>
+</button>
+</div>
+</div>
+</header>
 
-    <!-- Основной контейнер приложения -->
-    <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+<!-- Основной контейнер приложения -->
+<main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
 
-        <!-- ==================== РАЗДЕЛ 1: ИГРА
+<!-- ==================== РАЗДЕЛ 1: ИГРА ==================== -->
+<section id="view-game" class="animate-fade-in">
+
+<!-- Панель выбора региона перед или во время игры -->
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 w-full sm:w-auto" id="game-region-filters">
+<button data-region="all" onclick="setGameRegion('all')" class="region-btn active px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap bg-indigo-600 text-white transition-all">Весь мир</button>
+<button data-region="Европа" onclick="setGameRegion('Европа')" class="region-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">Европа</button>
+<button data-region="Азия" onclick="setGameRegion('Азия')" class="region-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">Азия</button>
+<button data-region="Америка" onclick="setGameRegion('Америка')" class="region-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">Америка</button>
+<button data-region="Африка" onclick="setGameRegion('Африка')" class="region-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">Африка</button>
+</div>
+
+<!-- Счетчики очков и серии -->
+<div class="flex items-center gap-3 ml-auto">
+<div class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-300">
+Счет: <span id="score-display">0</span>
+</div>
+<div class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/60 text-xs sm:text-sm font-semibold text-amber-700 dark:text-amber-300">
+🔥 Серия: <span id="streak-display">0</span>
+</div>
+</div>
+</div>
+
+<!-- Карточка активного раунда -->
+<div id="quiz-card" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg p-5 sm:p-8 transition-all">
+
+<!-- Прогресс-бар раунда -->
+<div class="mb-6">
+<div class="flex justify-between items-center text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mb-2">
+<span>Вопрос <strong id="question-number" class="text-slate-900 dark:text-white">1</strong> из <strong id="total-questions" class="text-slate-900 dark:text-white">10</strong></span>
+<span id="current-region-label" class="px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Регион: Весь мир</span>
+</div>
+<div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div id="progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 10%"></div>
+</div>
+</div>
+
+<!-- Блок отображения флага -->
+<div class="flex flex-col items-center justify-center mb-7">
+<p class="text-sm sm:text-base font-medium text-slate-500 dark:text-slate-400 mb-4">Какой стране принадлежит этот флаг?</p>
+<div class="relative w-64 h-40 sm:w-80 sm:h-52 rounded-2xl overflow-hidden shadow-md border-2 border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+<img id="flag-image" src="" alt="Флаг страны" class="w-full h-full object-cover transition-opacity duration-300" onerror="handleFlagError(this)">
+<!-- Резервный блок с кодом/эмодзи на случай отсутствия интернета -->
+<div id="flag-fallback" class="hidden flex-col items-center justify-center p-4 text-center">
+<span id="fallback-emoji" class="text-6xl mb-1">🏳️</span>
+<span id="fallback-code" class="text-xs font-mono uppercase tracking-widest text-slate-400">ISO</span>
+</div>
+</div>
+</div>
+
+<!-- Сетка с 4 вариантами ответа -->
+<div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-6">
+<!-- Кнопки генерируются через JS -->
+</div>
+
+<!-- Панель обратной связи (появляется после ответа) -->
+<div id="feedback-box" class="hidden rounded-2xl p-4 sm:p-5 border transition-all animate-fade-in">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h3 id="feedback-title" class="font-bold text-base sm:text-lg mb-1"></h3>
+<p id="feedback-info" class="text-sm text-slate-600 dark:text-slate-300"></p>
+</div>
+<button id="next-btn" onclick="nextQuestion()" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-semibold text-sm shadow-md shadow-indigo-500/20 transition-all whitespace-nowrap">
+Следующий флаг →
+</button>
+</div>
+</div>
+</div>
+
+<!-- Экран финальных результатов (скрыт во время игры) -->
+<div id="results-card" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg p-6 sm:p-10 text-center animate-fade-in">
+<div id="result-badge" class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-indigo-100 dark:bg-indigo-950 flex items-center justify-center text-4xl shadow-inner">
+🏆
+</div>
+<h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Раунд завершен!</h2>
+<p id="result-rank" class="text-indigo-600 dark:text-indigo-400 font-semibold text-lg mb-6">Ранг: Знаток географии</p>
+
+<!-- Карточки статистики -->
+<div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto mb-8">
+<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+<div class="text-xs text-slate-500 dark:text-slate-400 mb-1">Верных ответов</div>
+<div class="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400"><span id="final-score">0</span> / 10</div>
+</div>
+<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+<div class="text-xs text-slate-500 dark:text-slate-400 mb-1">Точность</div>
+<div id="final-accuracy" class="text-xl sm:text-2xl font-bold text-indigo-600 dark:text-indigo-400">0%</div>
+</div>
+<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+<div class="text-xs text-slate-500 dark:text-slate-400 mb-1">Макс. серия</div>
+<div id="final-streak" class="text-xl sm:text-2xl font-bold text-amber-600 dark:text-amber-400">0</div>
+</div>
+</div>
+
+<div class="flex flex-wrap justify-center gap-3">
+<button onclick="startNewGame()" class="px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-lg shadow-indigo-500/25 transition-all">
+🔄 Играть снова
+</button>
+<button onclick="switchTab('encyclopedia')" class="px-6 py-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold transition-all">
+📚 Повторить флаги в справочнике
+</button>
+</div>
+</div>
+</section>
+
+<!-- ==================== РАЗДЕЛ 2: СПРАВОЧНИК ФЛАГОВ ==================== -->
+<section id="view-encyclopedia" class="hidden animate-fade-in">
+<div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 mb-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+<div>
+<h2 class="text-xl font-bold">База данных флагов</h2>
+<p class="text-sm text-slate-500 dark:text-slate-400">Изучайте страны, столицы и регионы перед игрой</p>
+</div>
+<span id="encyclopedia-count" class="self-start sm:self-center px-3 py-1 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-xs font-semibold">
+Показано: 40 стран
+</span>
+</div>
+
+<!-- Поиск и фильтр по континентам -->
+<div class="flex flex-col sm:flex-row gap-3">
+<div class="relative flex-1">
+<input type="text" id="search-input" oninput="renderEncyclopedia()" placeholder="Поиск по названию страны или столице..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+<span class="absolute left-3.5 top-2.5 text-slate-400">🔍</span>
+</div>
+<select id="encyclopedia-region-select" onchange="renderEncyclopedia()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+<option value="all">Все регионы</option>
+<option value="Европа">Европа</option>
+<option value="Азия">Азия</option>
+<option value="Америка">Америка</option>
+<option value="Африка">Африка</option>
+</select>
+</div>
+</div>
+
+<!-- Сетка карточек стран -->
+<div id="encyclopedia-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<!-- Карточки наполняются автоматически -->
+</div>
+</section>
+
+</main>
+
+<!-- Подвал с информацией об архитектуре проекта -->
+<footer class="border-t border-slate-200 dark:border-slate-800 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+GeoFlag — Учебный веб-проект (HTML5, Tailwind CSS, Vanilla JS) • Алгоритм случайной выборки без повторений
+</footer>
+
+<script>
+/**
+* БАЗА ДАННЫХ СТРАН (Массив объектов)
+* Содержит 40 государств с кодами ISO-3166-1 alpha-2, столицами, регионами и фактами.
+*/
+const COUNTRIES_DB = [
+// ЕВРОПА
+{ code: "ru", name: "Россия", capital: "Москва", region: "Европа", emoji: "🇷🇺", fact: "Крупнейшее по площади государство в мире, расположенное в Евразии." },
+{ code: "fr", name: "Франция", capital: "Париж", region: "Европа", emoji: "🇫🇷", fact: "Триколор Франции стал символом Великой французской революции 1789 года." },
+{ code: "de", name: "Германия", capital: "Берлин", region: "Европа", emoji: "🇩🇪", fact: "Чёрно-красно-золотой флаг символизирует единство и свободу страны." },
+{ code: "it", name: "Италия", capital: "Рим", region: "Европа", emoji: "🇮🇹", fact: "Зелёный цвет на флаге символизирует надежду, белый — веру, красный — любовь." },
+{ code: "es", name: "Испания", capital: "Мадрид", region: "Европа", emoji: "🇪🇸", fact: "Один из немногих государственных флагов, содержащих герб с королевской короной." },
+{ code: "gb", name: "Великобритания", capital: "Лондон", region: "Европа", emoji: "🇬🇧", fact: "Флаг «Юнион Джек» объединяет кресты святых покровителей Англии, Шотландии и Ирландии." },
+{ code: "se", name: "Швеция", capital: "Стокгольм", region: "Европа", emoji: "🇸🇪", fact: "Жёлтый скандинавский крест на синем фоне используется с XVI века." },
+{ code: "no", name: "Норвегия", capital: "Осло", region: "Европа", emoji: "🇳🇴", fact: "Флаг Норвегии называют «матерью всех флагов», так как внутри него можно найти флаги ещё 6 стран." },
+{ code: "fi", name: "Финляндия", capital: "Хельсинки", region: "Европа", emoji: "🇫🇮", fact: "Синий цвет символизирует тысячи финских озёр и небо, а белый — снег." },
+{ code: "pl", name: "Польша", capital: "Варшава", region: "Европа", emoji: "🇵🇱", fact: "Бело-красные цвета происходят от герба Польского королевства (белый орёл на красном поле)." },
+{ code: "gr", name: "Греция", capital: "Афины", region: "Европа", emoji: "🇬🇷", fact: "Девять полос на флаге соответствуют девяти слогам девиза «Свобода или смерть»." },
+{ code: "ch", name: "Швейцария", capital: "Берн", region: "Европа", emoji: "🇨🇭", fact: "Один из двух квадратных государственных флагов в мире (второй — Ватикан)." },
+
+// АЗИЯ
+{ code: "jp", name: "Япония", capital: "Токио", region: "Азия", emoji: "🇯🇵", fact: "Красный круг в центре («Хиномару») символизирует восходящее солнце." },
+{ code: "cn", name: "Китай", capital: "Пекин", region: "Азия", emoji: "🇨🇳", fact: "Большая звезда символизирует руководство страны, а четыре малые — классы общества." },
+{ code: "kr", name: "Южная Корея", capital: "Сеул", region: "Азия", emoji: "🇰🇷", fact: "В центре изображён символ Инь и Ян, окружённый четырьмя триграммами стихий." },
+{ code: "in", name: "Индия", capital: "Нью-Дели", region: "Азия", emoji: "🇮🇳", fact: "В центре флага расположена Ашока Чакра — колесо закона с 24 спицами." },
+{ code: "tr", name: "Турция", capital: "Анкара", region: "Азия", emoji: "🇹🇷", fact: "Полумесяц и звезда на красном фоне — исторический символ Османской империи и Турции." },
+{ code: "kz", name: "Казахстан", capital: "Астана", region: "Азия", emoji: "🇰🇿", fact: "Под золотым солнцем изображён парящий беркут — символ свободы и высоты помыслов." },
+{ code: "th", name: "Таиланд", capital: "Бангкок", region: "Азия", emoji: "🇹🇭", fact: "Пять горизонтальных полос символизируют народ, религию и монархию." },
+{ code: "vn", name: "Вьетнам", capital: "Ханой", region: "Азия", emoji: "🇻🇳", fact: "Пять лучей золотой звезды представляют пять основных слоёв общества." },
+{ code: "ae", name: "ОАЭ", capital: "Абу-Даби", region: "Азия", emoji: "🇦🇪", fact: "Использует панарабские цвета: красный, зелёный, белый и чёрный." },
+{ code: "sa", name: "Саудовская Аравия", capital: "Эр-Рияд", region: "Азия", emoji: "🇸🇦", fact: "Флаг никогда не приспускают в знак траура из-за священной надписи на полотнище." },
+
+// АМЕРИКА
+{ code: "us", name: "США", capital: "Вашингтон", region: "Америка", emoji: "🇺🇸", fact: "50 звёзд символизируют современные штаты, а 13 полос — первые колонии." },
+{ code: "ca", name: "Канада", capital: "Оттава", region: "Америка", emoji: "🇨🇦", fact: "Кленовый лист является официальным символом Канады с XVIII века." },
+{ code: "br", name: "Бразилия", capital: "Бразилиа", region: "Америка", emoji: "🇧🇷", fact: "Звёзды на синем шаре повторяют расположение неба над Рио-де-Жанейро 15 ноября 1889 года." },
+{ code: "ar", name: "Аргентина", capital: "Буэнос-Айрес", region: "Америка", emoji: "🇦🇷", fact: "В центре расположено «Майское солнце» с 32 лучами." },
+{ code: "mx", name: "Мексика", capital: "Мехико", region: "Америка", emoji: "🇲🇽", fact: "Герб в центре изображает орла на кактусе, держащего змею — легенду об основании столицы." },
+{ code: "cl", name: "Чили", capital: "Сантьяго", region: "Америка", emoji: "🇨🇱", fact: "Одинокая белая звезда символизирует путеводную звезду прогресса и чести." },
+{ code: "co", name: "Колумбия", capital: "Богота", region: "Америка", emoji: "🇨🇴", fact: "Жёлтая полоса занимает ровно половину ширины всего флага." },
+{ code: "pe", name: "Перу", capital: "Лима", region: "Америка", emoji: "🇵🇪", fact: "Цвета вдохновлены белыми и красными фламинго, которых увидел освободитель Хосе де Сан-Мартин." },
+{ code: "cu", name: "Куба", capital: "Гавана", region: "Америка", emoji: "🇨🇺", fact: "Три синие полосы означают три исторических департамента острова." },
+
+// АФРИКА
+{ code: "eg", name: "Египет", capital: "Каир", region: "Африка", emoji: "🇪🇬", fact: "В центре расположен золотой Орёл Саладина." },
+{ code: "za", name: "ЮАР", capital: "Претория", region: "Африка", emoji: "🇿🇦", fact: "Один из самых красочных флагов мира — использует сразу 6 цветов." },
+{ code: "ma", name: "Марокко", capital: "Рабат", region: "Африка", emoji: "🇲🇦", fact: "Зелёная пятиконечная звезда в центре называется «Печатью Соломона»." },
+{ code: "ng", name: "Нигерия", capital: "Абуджа", region: "Африка", emoji: "🇳🇬", fact: "Зелёные полосы символизируют богатые леса и сельское хозяйство, белая — мир." },
+{ code: "ke", name: "Кения", capital: "Найроби", region: "Африка", emoji: "🇰🇪", fact: "Щит и два копья народа масаи символизируют готовность защищать свободу." },
+{ code: "et", name: "Эфиопия", capital: "Аддис-Абеба", region: "Африка", emoji: "🇪🇹", fact: "Цвета флага Эфиопии стали основой для флагов многих других стран Африки." },
+{ code: "dz", name: "Алжир", capital: "Алжир", region: "Африка", emoji: "🇩🇿", fact: "Крупнейшая по площади страна Африки." },
+{ code: "tn", name: "Тунис", capital: "Тунис", region: "Африка", emoji: "🇹🇳", fact: "Дизайн флага остаётся практически неизменным с 1831 года." },
+{ code: "gh", name: "Гана", capital: "Аккра", region: "Африка", emoji: "🇬🇭", fact: "Чёрная звезда в центре символизирует путеводную звезду африканской свободы." }
+];
+
+// Состояние игры (State)
+let gameState = {
+selectedRegion: 'all',
+questions: [],
+currentIndex: 0,
+score: 0,
+streak: 0,
+maxStreak: 0,
+isAnswered: false,
+totalRounds: 10
+};
+
+/**
+* Алгоритм Фишера — Йетса для честного перемешивания массива
+*/
+function shuffleArray(array) {
+const copy = [...array];
+for (let i = copy.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+[copy[i], copy[j]] = [copy[j], copy[i]];
+}
+return copy;
+}
+
+/**
+* Переключение вкладок "Игра" и "Справочник"
+*/
+function switchTab(tabName) {
+const viewGame = document.getElementById('view-game');
+const viewEnc = document.getElementById('view-encyclopedia');
+const tabGame = document.getElementById('tab-game');
+const tabEnc = document.getElementById('tab-encyclopedia');
+
+if (tabName === 'game') {
+viewGame.classList.remove('hidden');
+viewEnc.classList.add('hidden');
+tabGame.className = "px-3 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm";
+tabEnc.className = "px-3 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
+} else {
+viewGame.classList.add('hidden');
+viewEnc.classList.remove('hidden');
+tabEnc.className = "px-3 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm";
+tabGame.className = "px-3 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
+renderEncyclopedia();
+}
+}
+
+/**
+* Смена светлой и темной темы
+*/
+function toggleTheme() {
+const html = document.documentElement;
+const icon = document.getElementById('theme-icon');
+if (html.classList.contains('dark')) {
+html.classList.remove('dark');
+icon.textContent = '🌙';
+} else {
+html.classList.add('dark');
+icon.textContent = '☀️';
+}
+}
+
+/**
+* Выбор региона для игры
+*/
+function setGameRegion(region) {
+gameState.selectedRegion = region;
+
+// Обновляем активный стиль кнопок фильтра
+document.querySelectorAll('.region-btn').forEach(btn => {
+if (btn.dataset.region === region) {
+btn.className = "region-btn active px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap bg-indigo-600 text-white transition-all";
+} else {
+btn.className = "region-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all";
+}
+});
+
+document.getElementById('current-region-label').textContent = `Регион: ${region === 'all' ? 'Весь мир' : region}`;
+startNewGame();
+}
+
+/**
+* Инициализация новой игровой сессии
+*/
+function startNewGame() {
+// Фильтруем страны по выбранному региону
+const pool = gameState.selectedRegion === 'all'
+? COUNTRIES_DB
+: COUNTRIES_DB.filter(c => c.region === gameState.selectedRegion);
+
+// Определяем количество вопросов (максимум 10, но не больше числа стран в регионе)
+const count = Math.min(10, pool.length);
+gameState.totalRounds = count;
+gameState.questions = shuffleArray(pool).slice(0, count);
+gameState.currentIndex = 0;
+gameState.score = 0;
+gameState.streak = 0;
+gameState.maxStreak = 0;
+
+// Сбрасываем интерфейс
+document.getElementById('quiz-card').classList.remove('hidden');
+document.getElementById('results-card').classList.add('hidden');
+document.getElementById('total-questions').textContent = count;
+updateStatsUI();
+renderQuestion();
+}
+
+/**
+* Отрисовка текущего вопроса и 4 вариантов ответа
+*/
+function renderQuestion() {
+gameState.isAnswered = false;
+const currentCountry = gameState.questions[gameState.currentIndex];
+
+// Обновляем счетчик и полосу прогресса
+document.getElementById('question-number').textContent = gameState.currentIndex + 1;
+const progressPercent = ((gameState.currentIndex + 1) / gameState.totalRounds) * 100;
+document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+// Загружаем изображение флага
+const flagImg = document.getElementById('flag-image');
+const fallback = document.getElementById('flag-fallback');
+flagImg.classList.remove('hidden');
+fallback.classList.add('hidden');
+flagImg.src = `https://flagcdn.com/w320/${currentCountry.code}.png`;
+flagImg.dataset.emoji = currentCountry.emoji;
+flagImg.dataset.code = currentCountry.code;
+
+// Скрываем блок подсказки после прошлого раунда
+const feedbackBox = document.getElementById('feedback-box');
+feedbackBox.classList.add('hidden');
+
+// Подбираем 3 неправильных варианта ответа (желательно из того же региона для интереса)
+let distractorsPool = COUNTRIES_DB.filter(c => c.code !== currentCountry.code && c.region === currentCountry.region);
+if (distractorsPool.length < 3) {
+distractorsPool = COUNTRIES_DB.filter(c => c.code !== currentCountry.code);
+}
+const wrongOptions = shuffleArray(distractorsPool).slice(0, 3);
+const allOptions = shuffleArray([currentCountry, ...wrongOptions]);
+
+// Рендерим 4 кнопки
+const optionsGrid = document.getElementById('options-grid');
+optionsGrid.innerHTML = '';
+
+allOptions.forEach((option, idx) => {
+const btn = document.createElement('button');
+btn.className = "option-btn w-full text-left px-4 py-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 hover:border-indigo-500 dark:hover:border-indigo-400 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30 font-semibold text-sm sm:text-base transition-all flex items-center gap-3 active:scale-[0.99]";
+btn.dataset.code = option.code;
+btn.innerHTML = `
+<span class="w-7 h-7 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center text-xs font-bold text-slate-500 dark:text-slate-300 shrink-0">
+${idx + 1}
+</span>
+<span>${option.name}</span>
+`;
+btn.onclick = () => checkAnswer(option.code, btn);
+optionsGrid.appendChild(btn);
+});
+}
+
+/**
+* Запасной вариант отображения флага, если нет доступа к сети
+*/
+function handleFlagError(img) {
+img.classList.add('hidden');
+const fallback = document.getElementById('flag-fallback');
+fallback.classList.remove('hidden');
+fallback.classList.add('flex');
+document.getElementById('fallback-emoji').textContent = img.dataset.emoji || '🏳️';
+document.getElementById('fallback-code').textContent = `Код ISO: ${img.dataset.code || ''}`;
+}
+
+/**
+* Проверка ответа пользователя
+*/
+function checkAnswer(selectedCode, clickedBtn) {
+if (gameState.isAnswered) return;
+gameState.isAnswered = true;
+
+const currentCountry = gameState.questions[gameState.currentIndex];
+const isCorrect = selectedCode === currentCountry.code;
+
+// Блокируем все кнопки и подсвечиваем правильный/неправильный вариант
+document.querySelectorAll('.option-btn').forEach(btn => {
+btn.disabled = true;
+btn.classList.remove('hover:border-indigo-500', 'dark:hover:border-indigo-400');
+
+if (btn.dataset.code === currentCountry.code) {
+btn.className = "option-btn w-full text-left px-4 py-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 font-bold text-sm sm:text-base flex items-center justify-between transition-all";
+btn.innerHTML += `<span class="text-lg">✅</span>`;
+} else if (btn === clickedBtn && !isCorrect) {
+btn.className = "option-btn w-full text-left px-4 py-3.5 rounded-2xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 font-bold text-sm sm:text-base flex items-center justify-between animate-shake transition-all";
+btn.innerHTML += `<span class="text-lg">❌</span>`;
+} else {
+btn.classList.add('opacity-50');
+}
+});
+
+// Обновляем очки и серию
+const feedbackBox = document.getElementById('feedback-box');
+const feedbackTitle = document.getElementById('feedback-title');
+const feedbackInfo = document.getElementById('feedback-info');
+
+if (isCorrect) {
+gameState.score++;
+gameState.streak++;
+if (gameState.streak > gameState.maxStreak) {
+gameState.maxStreak = gameState.streak;
+}
+feedbackBox.className = "rounded-2xl p-4 sm:p-5 border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/40 animate-fade-in";
+feedbackTitle.className = "font-bold text-base sm:text-lg mb-1 text-emerald-700 dark:text-emerald-300";
+feedbackTitle.textContent = "Верно! Отличный результат.";
+} else {
+gameState.streak = 0;
+feedbackBox.className = "rounded-2xl p-4 sm:p-5 border border-rose-200 dark:border-rose-800/70 bg-rose-50/70 dark:bg-rose-950/40 animate-fade-in";
+feedbackTitle.className = "font-bold text-base sm:text-lg mb-1 text-rose-700 dark:text-rose-300";
+feedbackTitle.textContent = `Ошибка! Это флаг страны: ${currentCountry.name}`;
+}
+
+feedbackInfo.innerHTML = `<strong>Столица:</strong> ${currentCountry.capital} • ${currentCountry.fact}`;
+feedbackBox.classList.remove('hidden');
+
+// Меняем текст кнопки на последнем вопросе
+const nextBtn = document.getElementById('next-btn');
+nextBtn.textContent = (gameState.currentIndex + 1 === gameState.totalRounds)
+? "Показать итоги 🏆"
+: "Следующий флаг →";
+
+updateStatsUI();
+}
+
+/**
+* Обновление счетчиков в шапке игры
+*/
+function updateStatsUI() {
+document.getElementById('score-display').textContent = gameState.score;
+document.getElementById('streak-display').textContent = gameState.streak;
+}
+
+/**
+* Переход к следующему вопросу или показ итогов
+*/
+function nextQuestion() {
+if (gameState.currentIndex + 1 < gameState.totalRounds) {
+gameState.currentIndex++;
+renderQuestion();
+} else {
+showResults();
+}
+}
+
+/**
+* Экран финальных результатов
+*/
+function showResults() {
+document.getElementById('quiz-card').classList.add('hidden');
+const resultsCard = document.getElementById('results-card');
+resultsCard.classList.remove('hidden');
+
+const accuracy = Math.round((gameState.score / gameState.totalRounds) * 100);
+document.getElementById('final-score').textContent = gameState.score;
+document.getElementById('final-accuracy').textContent = `${accuracy}%`;
+document.getElementById('final-streak').textContent = gameState.maxStreak;
+
+// Присваиваем ранг по результатам
+let rank = "Начинающий путешественник";
+let badge = "🧭";
+if (accuracy === 100) {
+rank = "Гроссмейстер географии (Оценка: 5+)";
+badge = "👑";
+} else if (accuracy >= 80) {
+rank = "Знаток флагов (Оценка: 5)";
+badge = "🏆";
+} else if (accuracy >= 60) {
+rank = "Уверенный исследователь (Оценка: 4)";
+badge = "⭐";
+} else {
+rank = "Стоит заглянуть в справочник (Оценка: 3)";
+badge = "📚";
+}
+
+document.getElementById('result-rank').textContent = rank;
+document.getElementById('result-badge').textContent = badge;
+}
+
+/**
+* Отрисовка базы стран в режиме "Справочник"
+*/
+function renderEncyclopedia() {
+const searchQuery = document.getElementById('search-input').value.toLowerCase().trim();
+const regionFilter = document.getElementById('encyclopedia-region-select').value;
+const grid = document.getElementById('encyclopedia-grid');
+
+const filtered = COUNTRIES_DB.filter(country => {
+const matchesRegion = regionFilter === 'all' || country.region === regionFilter;
+const matchesSearch = country.name.toLowerCase().includes(searchQuery) ||
+country.capital.toLowerCase().includes(searchQuery);
+return matchesRegion && matchesSearch;
+});
+
+document.getElementById('encyclopedia-count').textContent = `Показано: ${filtered.length} стран`;
+grid.innerHTML = '';
+
+if (filtered.length === 0) {
+grid.innerHTML = `
+<div class="col-span-full text-center py-12 text-slate-500 dark:text-slate-400">
+Ничего не найдено по вашему запросу. Попробуйте изменить фильтры.
+</div>
+`;
+return;
+}
+
+filtered.forEach(country => {
+const card = document.createElement('div');
+card.className = "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex items-center gap-4 shadow-sm hover:shadow-md transition-all";
+card.innerHTML = `
+<div class="w-20 h-14 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+<img src="https://flagcdn.com/w160/${country.code}.png" alt="${country.name}" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\\'text-3xl\\'>${country.emoji}</span>'">
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between gap-2 mb-0.5">
+<h3 class="font-bold text-sm sm:text-base truncate">${country.name}</h3>
+<span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">${country.region}</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400">Столица: <strong class="text-slate-700 dark:text-slate-200">${country.capital}</strong></p>
+</div>
+`;
+grid.appendChild(card);
+});
+}
+
+// Запуск игры при загрузке страницы
+window.onload = function() {
+startNewGame();
+};
+</script>
+</body>
+</html>
